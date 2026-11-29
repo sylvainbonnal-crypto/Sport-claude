@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1216">
-<title>Mes séances v5.2 – kite, pumping, pilates, yoga</title>
+<title>Mes séances v6 – kite, pumping, pilates, yoga, course</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -114,6 +114,7 @@ textarea{width:100%;min-height:120px;background:var(--card2);border:1px solid va
 .rs .s{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
 .rs .s:last-child{border-bottom:none}
 .rs .s span{color:var(--mut);text-align:right;white-space:nowrap}
+.rs .s span small{color:#ffc46b;font-size:13px}
 .rs .s.w b{color:var(--run)}
 .rs .rp{border-left:3px solid var(--run);padding-left:10px;margin:6px 0}
 .rs .rp h4{font:800 16px "Barlow Condensed",sans-serif;color:var(--run);padding-top:6px}
@@ -189,7 +190,7 @@ ol.steps{padding-left:20px;margin-top:8px}ol.steps li{margin:6px 0}
 .pnrow{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px}
 .pnrow .pnext{text-align:left;font-size:16px;line-height:1.25;flex:1}
 .pnrow .pnext b{display:block;font:800 24px/1.1 "Barlow Condensed",sans-serif}
-.pnrow .pnext em{display:block;font-style:normal;color:var(--acc2,var(--mut));font-weight:600;font-size:15px;margin-top:2px}
+.pnrow .pnext em{display:block;font-style:normal;color:var(--acc2,var(--mut));font:800 21px/1.15 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;margin-top:4px}
 .pnfig{flex:none;width:46%;max-width:220px;aspect-ratio:1/.8;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
 .pnfig svg{width:100%;height:100%;display:block}
 .pnrow.end .pnfig{display:none}.pnrow.end .pnext{text-align:center}
@@ -227,18 +228,19 @@ input[type=range]{width:100%;height:36px;accent-color:var(--sport);touch-action:
 .hid{display:none!important}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 
-/* =========== LECTEUR v5 : 3 affichages (portrait, paysage, écran partagé) =========== */
+/* =========== LECTEUR v6 : 3 affichages (portrait, paysage, écran partagé), chiffres agrandis =========== */
 #p-run{max-width:none;height:100vh;height:100dvh;min-height:0;overflow:hidden;gap:8px;padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
 .rtop{display:flex;align-items:center;gap:8px;flex:none}
 .rtop .phase{flex:1;text-align:center;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rtools{display:flex;gap:6px;flex:none}
 .rtools .chip{min-height:40px;padding:0 10px;white-space:nowrap}
 #p-swap{font-size:17px}
-.pstat{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;flex:none}
-.pst{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 10px;line-height:1.15}
-.pst small{display:block;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-.pst b{font:800 24px/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.pst span{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pstat{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;flex:none}
+.pst{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 10px 6px;line-height:1.1;display:flex;flex-direction:column;justify-content:center}
+.pst small{display:block;color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.pst b{font:800 clamp(30px,min(7vh,11vw),68px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pst span{display:block;color:var(--ink);font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p-blk{font-size:clamp(20px,3.4vh,32px);line-height:1.15;white-space:normal}
 .segs{display:flex;gap:3px;height:22px;flex:none}
 .seg{position:relative;flex:1 1 0;min-width:6px;background:var(--line);border-radius:5px;overflow:hidden}
 .seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--rest);opacity:.55}
@@ -264,10 +266,10 @@ input[type=range]{width:100%;height:36px;accent-color:var(--sport);touch-action:
 .queue{list-style:none;display:flex;flex-direction:column;gap:4px;overflow:hidden;min-height:0}
 .queue li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--qc,#444);border-radius:10px;padding:5px 10px;font-size:16px;flex:none}
 .queue li b{font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.queue li span{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
-.queue li span small{color:var(--mut);font-weight:400;font-size:13px}
+.queue li span{color:var(--ink);font:800 22px/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.queue li span small{color:var(--mut);font:600 18px "Barlow Condensed",sans-serif}
 .queue li.sm{background:none;border-style:dashed;border-left:1px dashed var(--line);color:var(--mut);font-size:14px;padding:3px 10px}
-.queue li.sm span{color:var(--mut);font-weight:400}
+.queue li.sm span{color:var(--mut);font-weight:600;font-size:18px}
 .queue li.ph{background:none;border:none;padding:4px 2px 0;font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
 #p-run .ctl{margin:0;padding:0;gap:22px;flex:none}
 #p-run .cb{width:58px;height:58px}#p-run .cb.main{width:76px;height:76px}
@@ -279,21 +281,24 @@ input[type=range]{width:100%;height:36px;accent-color:var(--sport);touch-action:
 #player.lay-land .rmain{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"fig now" "fig next";column-gap:20px}
 #player.lay-land .pfig{grid-area:fig}#player.lay-land .rnow{grid-area:now}#player.lay-land .rnext{grid-area:next}
 #player.lay-land #p-run .ptime{font-size:clamp(60px,17vh,170px)}
-/* Écran partagé (YouTube à côté) : tout compact, pas de 2e figure */
+/* Écran partagé (YouTube à côté) : tout compact, pas de 2e figure, mais chiffres lisibles */
 #player.lay-split #p-run{gap:6px;padding:6px 8px}
 #player.lay-split .rtop .chip{min-height:36px;padding:0 8px;font-size:13px}
 #player.lay-split .rtop .b{min-height:36px;padding:0 8px}
 #player.lay-split .pst{padding:3px 8px}
-#player.lay-split .pst b{font-size:19px}#player.lay-split .pst small{font-size:10px}#player.lay-split .pst span{font-size:12px}
+#player.lay-split .pstat{grid-template-columns:1fr 1fr 1fr}#player.lay-split .pst b{font-size:clamp(26px,min(6vh,10vw),48px)}#player.lay-split .pst small{font-size:11px}#player.lay-split .pst span{font-size:13px}
+#player.lay-split #p-blk{font-size:clamp(16px,2.8vh,24px)}
 #player.lay-split .segs{height:14px}#player.lay-split .seg span{font-size:10px}
 #player.lay-split #p-run .pnfig{height:min(15vh,120px)}#player.lay-split #p-run .pnrow .pnext b{font-size:20px}
 #player.lay-split .rmain{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"fig now" "next next";gap:6px}
 #player.lay-split .pfig{grid-area:fig;min-height:90px;border-radius:12px}#player.lay-split .rnow{grid-area:now}#player.lay-split .rnext{grid-area:next}
-#player.lay-split #p-run .ptime{font-size:clamp(46px,11vh,100px)}
+#player.lay-split #p-run .ptime{font-size:clamp(50px,12vh,110px)}
 #player.lay-split #p-run .pname{font-size:clamp(19px,3.4vh,30px)}
 #player.lay-split .pcue{font-size:13px;line-height:1.25}
 #player.lay-split .pvar{font-size:13px}
 #player.lay-split .queue li{font-size:14px;padding:3px 8px}
+#player.lay-split .queue li span{font-size:19px}#player.lay-split .queue li span small{font-size:16px}
+#player.lay-split .pnrow .pnext em{font-size:18px}
 #player.lay-split #p-run .ctl{gap:16px}
 #player.lay-split #p-run .cb{width:48px;height:48px}#player.lay-split #p-run .cb.main{width:62px;height:62px}
 #player.lay-split .pbot>span,#player.lay-split #p-sound{display:none}
@@ -302,7 +307,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--sport);touch-action:
 @media (orientation:landscape){
   #player.lay-split .rmain{grid-template-columns:minmax(0,.6fr) minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"fig now next"}
 }
-@media (max-height:430px){#player.lay-split .pst span,#player.lay-split .pbot{display:none}#player.lay-split .segs{height:10px}#player.lay-split .seg span{display:none}}
+@media (max-height:430px){#player.lay-split .pst span,#player.lay-split .pbot{display:none}#player.lay-split .segs{height:10px}#player.lay-split .seg span{display:none}#player.lay-split .pst b{font-size:clamp(24px,8vh,36px)}}
 /* mini animations dans les listes */
 .pmini{flex:none;display:inline-block;width:52px;height:42px;border-radius:9px;background:var(--bg);border:1px solid var(--line);color:var(--sport);vertical-align:middle}
 .pmini svg{width:100%;height:100%;display:block}
@@ -396,6 +401,8 @@ input[type=range]{width:100%;height:36px;accent-color:var(--sport);touch-action:
     </ol>
     <h2>Depuis la tablette Android</h2>
     <p class="lead">Avec un câble USB-C (ou un adaptateur OTG) : la montre apparaît dans « Fichiers », copie le .fit dans GARMIN / NewFiles. Ça ne marche pas avec tous les modèles.</p>
+    <h2>Lire la cible sur la montre</h2>
+    <p class="lead">Pendant une séance de course, l'écran d'entraînement affiche la cible (allure ou FC) avec une jauge. Le texte de l'étape (bouton haut ou « Afficher les détails ») donne aussi l'équivalent dans l'autre mode : utile si le vent se lève en cours de route.</p>
     <div class="warn">Si la montre refuse un fichier, note son modèle et le message affiché : on corrigera le format.</div>
   </div>
 </div>
@@ -878,7 +885,7 @@ const MATN={aucun:'Sans matériel',elastique:'Élastique',halteres:'Haltères'};
    ===================================================================== */
 const LSK='mes-seances-v2';
 const MIX0={J:60,B:10,T:30,car:30,pui:40,gai:30};
-const CFG0={mat:{elastique:false,halteres:false,chaise:true,barre:false},mix:{...MIX0},open:['today'],kite:true,tgt:'pace',vo2:51,vma:14.6,lthr:179,ltp:'4:48',dur:30,wn:4,wr:1,lay:'auto'};
+const CFG0={mat:{elastique:false,halteres:false,chaise:true,barre:false},mix:{...MIX0},open:['today'],kite:true,tgt:'pace',vo2:51,vma:15.5,lthr:179,ltp:'4:48',dur:30,wn:4,wr:1,lay:'auto'};
 const PEOPLE0=[{id:'p1',n:'Syl20',lv:2,lims:['traction','supi'],lthr:179,on:true},{id:'p2',n:'Elodaille',lv:2,lims:['cheville'],lthr:170,on:false}];
 let store={t:0,sessions:[],runs:[],log:[],week:null,cfg:JSON.parse(JSON.stringify(CFG0)),people:JSON.parse(JSON.stringify(PEOPLE0))};
 const cfg=()=>store.cfg;
@@ -1189,13 +1196,28 @@ function makeFig(svg){
 }
 
 /* =====================================================================
-   COURSE À PIED : allures depuis la VMA, FC depuis la FC seuil
+   COURSE À PIED : allures depuis la VMA et le seuil Garmin, FC depuis la FC seuil
    ===================================================================== */
 const spd=pct=>cfg().vma*pct/100/3.6;
 const paceS=pct=>1000/spd(pct);
 const pace=pct=>fmt(paceS(pct));
 const hrb=pct=>Math.round(cfg().lthr*pct/100);
-const tgtTxt=g=>!g?'libre':g.t==='pace'?`${pace(g.hi)}–${pace(g.lo)} /km`:`FC ${hrb(g.lo)}–${hrb(g.hi)}`;
+/* Allure seuil Garmin, exprimée en % de VMA (ex. 4:48/km avec VMA 15,5 = 81 %) */
+const ltSec=()=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(cfg().ltp||'').trim());return m?(+m[1])*60+(+m[2]):0};
+const ltPct=()=>{const s=ltSec();return s?clamp(3600/s/cfg().vma*100,70,95):87};
+const LT=d=>Math.round((ltPct()+d)*10)/10;
+const kmh=v=>String(Math.round(v*10)/10).replace('.',',');
+const tgtTxt=g=>!g?'libre':g.t==='spd'?`${kmh(g.v)} km/h (${fmt(3600/g.v)}/km)`:g.t==='pace'?`${pace(g.hi)}–${pace(g.lo)} /km`:`FC ${hrb(g.lo)}–${hrb(g.hi)}`;
+/* Équivalences allure <-> FC, pour choisir sur le terrain selon le vent et la chaleur */
+const p2h=mid=>{const r=mid-ltPct();return r<=-10?[78,89]:r<=-4?[89,94]:r<=3?[95,100]:mid<=97?[99,103]:[101,105]};
+const h2p=lo=>lo>=101?[98,104]:lo>=99?[92,97]:lo>=94?[LT(-2),LT(2)]:lo>=89?[LT(-8),LT(-3)]:[65,75];
+function altTxt(s){
+  const g=s.g;if(!g||g.t==='spd')return '';
+  if(g.t==='pace'){const mid=(g.lo+g.hi)/2,dur=s.d.t==='time'?s.d.v:s.d.t==='dist'?s.d.v/spd(mid):999;
+    if(s.k==='work'&&dur<100)return '';const r=p2h(mid);return `≈ FC ${hrb(r[0])}-${hrb(r[1])}`}
+  if(g.t==='hr'){const r=h2p(g.lo);return `≈ ${pace(r[1])}-${pace(r[0])}/km`}
+  return '';
+}
 const W=m=>({k:'warm',d:{t:'time',v:m*60},g:{t:'hr',lo:75,hi:88},n:'Échauffement',note:'Footing très facile'});
 const CD=m=>({k:'cool',d:{t:'time',v:m*60},g:null,n:'Retour au calme',note:'Footing lent ou marche'});
 const STRD=()=>({rep:4,s:[{k:'work',d:{t:'time',v:20},g:{t:'pace',lo:95,hi:108},n:'Accélération',note:'Progressive, relâché'},{k:'rec',d:{t:'time',v:40},g:null,n:'Trot',note:''}]});
@@ -1209,17 +1231,21 @@ const RUNT={
     if(v==='3030'){const sets=[2,2,3][L-1],reps=[8,10,10][L-1],s=[];for(let i=0;i<sets;i++){s.push({rep:reps,s:[E('30 s vite',30,100,106,'Foulée dynamique, pas un sprint'),RC(30,'30 s trot')]});if(i<sets-1)s.push(RC(180,'Récup entre séries'))}return {v:`${sets} × ${reps} × 30/30`,s}}
     if(v==='200'){const reps=[8,10,12][L-1];return {v:`${reps} × 200 m`,s:[{rep:reps,s:[ED('200 m vite',200,102,110,'Rapide et relâché'),RC(45,'45 s trot')]}]}}
     const sets=2,reps=[6,8,10][L-1],s=[];for(let i=0;i<sets;i++){s.push({rep:reps,s:[E('45 s vite',45,97,103,'Allure VMA régulière'),RC(15,'15 s trot')]});if(i<sets-1)s.push(RC(180,'Récup entre séries'))}return {v:`${sets} × ${reps} × 45/15`,s}}},
+  minmin:{n:'Fractionné 1/1',ty:'run-vma',desc:'Fractionné court classique : 1 min vite, 1 min trot. Simple à tenir même avec du vent, en sensation.',make:L=>{
+    const r=[8,10,12][L-1];return {v:`${r} × 1 min / 1 min`,s:[{rep:r,s:[E('1 min vite',60,100,105,'Vite mais relâché, même allure du 1er au dernier'),RC(60,'1 min trot')]}]}}},
+  deuxmin:{n:'Fractionné 2/1',ty:'run-vma',desc:'Entre VMA courte et longue : la FC monte haut et y reste. Très efficace pour la VO2max.',make:L=>{
+    const r=[6,8,10][L-1];return {v:`${r} × 2 min / 1 min`,s:[{rep:r,s:[E('2 min soutenu',120,95,100,'Régulier, pas de départ trop rapide'),RC(60,'1 min trot')]}]}}},
   longue:{n:'VMA longue',ty:'run-vma',desc:'Fractions de 3 à 4 min proches de la VMA : la séance reine pour la VO2max.',make:L=>{
     const v=rnd(['800','1000','4x4','3min']);
     if(v==='800'){const r=[5,6,7][L-1];return {v:`${r} × 800 m`,s:[{rep:r,s:[ED('800 m',800,95,100),RC(120,'2 min trot')]}]}}
     if(v==='1000'){const r=[4,5,6][L-1];return {v:`${r} × 1000 m`,s:[{rep:r,s:[ED('1000 m',1000,92,97),RC(150,'2 min 30 trot')]}]}}
     if(v==='4x4'){const r=[3,4,5][L-1];return {v:`${r} × 4 min (norvégien)`,s:[{rep:r,s:[E('4 min soutenu',240,90,95,'Dur mais régulier'),RC(180,'3 min trot')]}]}}
     const r=[5,6,8][L-1];return {v:`${r} × 3 min`,s:[{rep:r,s:[E('3 min',180,93,98),RC(120,'2 min trot')]}]}}},
-  seuil:{n:'Seuil',ty:'run-seuil',desc:'Allure seuil (≈ ton seuil Garmin) : repousse le moment où tu te mets dans le rouge.',make:L=>{
+  seuil:{n:'Seuil',ty:'run-seuil',desc:'À ton allure seuil Garmin : repousse le moment où tu te mets dans le rouge. Ton point à travailler en priorité.',make:L=>{
     const v=rnd(['3x','2x','cont']);
-    if(v==='3x'){const m=[6,8,10][L-1];return {v:`3 × ${m} min`,s:[{rep:3,s:[E(m+' min seuil',m*60,85,89,'Confortablement dur'),RC(120,'2 min trot')]}]}}
-    if(v==='2x'){const m=[10,12,15][L-1];return {v:`2 × ${m} min`,s:[{rep:2,s:[E(m+' min seuil',m*60,84,88,'Régulier'),RC(180,'3 min trot')]}]}}
-    const m=[15,20,25][L-1];return {v:`${m} min continu`,s:[E(m+' min au seuil',m*60,84,88,'Régulier du début à la fin')]}}},
+    if(v==='3x'){const m=[6,8,10][L-1];return {v:`3 × ${m} min`,s:[{rep:3,s:[E(m+' min seuil',m*60,LT(-1),LT(2),'Confortablement dur'),RC(120,'2 min trot')]}]}}
+    if(v==='2x'){const m=[10,12,15][L-1];return {v:`2 × ${m} min`,s:[{rep:2,s:[E(m+' min seuil',m*60,LT(-2),LT(1),'Régulier'),RC(180,'3 min trot')]}]}}
+    const m=[15,20,25][L-1];return {v:`${m} min continu`,s:[E(m+' min au seuil',m*60,LT(-2),LT(1),'Régulier du début à la fin')]}}},
   pyramide:{n:'Pyramide',ty:'run-vma',desc:'Durées qui montent puis descendent : varié et efficace.',make:L=>{
     const seq=[[1,2,3,2,1],[1,2,3,4,3,2,1],[1,2,3,4,4,3,2,1]][L-1],s=[];
     seq.forEach((m,i)=>{const [lo,hi]=m<=2?[96,102]:m<=4?[92,97]:[90,94];s.push(E(m+' min',m*60,lo,hi));if(i<seq.length-1)s.push(RC(Math.max(60,m*30),'Récup trot'))});
@@ -1230,15 +1256,18 @@ const RUNT={
     const k=[6,8,10][L-1],s=[];for(let i=0;i<k;i++){const d=rnd([60,90,120,180]),p=d<=90?rnd([[94,100],[98,104]]):rnd([[88,93],[92,97]]);s.push(E(fsec(d)+' vite',d,p[0],p[1]));if(i<k-1)s.push(RC(rnd([60,90,120]),'Récup trot'))}
     return {v:`${k} accélérations`,s}}},
   progressif:{n:'Progressif',ty:'run-seuil',desc:'On part facile et on finit au seuil : apprend à gérer l’allure.',make:L=>{
-    const m=[10,12,15][L-1];return {v:`3 × ${m} min`,s:[E('Bloc facile',m*60,70,75),E('Bloc moyen',m*60,78,82),E('Bloc seuil',m*60,84,88)]}}},
+    const m=[10,12,15][L-1];return {v:`3 × ${m} min`,s:[E('Bloc facile',m*60,LT(-14),LT(-9)),E('Bloc moyen',m*60,LT(-7),LT(-4)),E('Bloc seuil',m*60,LT(-1),LT(2))]}}},
   long:{n:'Sortie longue',ty:'run-long',desc:'Endurance longue à allure facile, fin un peu plus soutenue si tu es frais.',make:L=>{
-    const m=[60,75,90][L-1],s=[{k:'work',d:{t:'time',v:(L>1?m-10:m)*60},g:{t:'hr',lo:78,hi:89},n:'Endurance',note:'Facile, hydrate-toi'}];if(L>1)s.push(E('Fin soutenue',600,80,85));return {v:m+' min',s}}},
-  test:{n:'Test VMA',ty:'run-test',desc:'Demi-Cooper : 6 min le plus loin possible. Distance (km) × 10 = ta VMA. Mets-la ensuite dans Profil.',make:()=>({v:'6 min à fond',s:[{k:'work',d:{t:'time',v:360},g:null,n:'6 min à fond',note:'Allure régulière max. Distance × 10 = VMA'}]})}
+    const m=[60,75,90][L-1],s=[{k:'work',d:{t:'time',v:(L>1?m-10:m)*60},g:{t:'hr',lo:78,hi:89},n:'Endurance',note:'Facile, hydrate-toi'}];if(L>1)s.push(E('Fin soutenue',600,LT(-4),LT(-1)));return {v:m+' min',s}}},
+  test:{n:'Test VMA',ty:'run-test',desc:'Demi-Cooper : 6 min le plus loin possible. Distance (km) × 10 = ta VMA. Mets-la ensuite dans Profil.',make:()=>({v:'6 min à fond',s:[{k:'work',d:{t:'time',v:360},g:null,n:'6 min à fond',note:'Allure régulière max. Distance × 10 = VMA'}]})},
+  paliers:{n:'Test VMA paliers',ty:'run-test',desc:'Comme ton test Garmin, mais qui démarre à 10 km/h et monte jusqu’à 18 km/h (+0,5 km/h par minute) : c’est toi qui t’arrêtes, pas la montre. Ta VMA = vitesse du dernier palier tenu en entier. Mets-la dans Profils.',make:()=>{
+    const s=[];for(let i=0;i<=16;i++){const v=10+i*.5;s.push({k:'work',d:{t:'time',v:60},g:{t:'spd',v},n:'Palier '+kmh(v)+' km/h',note:'Tiens l’allure. Tu lâches = fin du test'})}
+    return {v:'10 → 18 km/h',s}}}
 };
 const H=(n,sec,lo,hi,note)=>({k:'work',d:{t:'time',v:sec},g:{t:'hr',lo,hi},n,note:note||''});
 const RCH=n=>({k:'rec',d:{t:'hrlt',v:78},g:null,n:(n||'Récup')+' jusqu’à FC < '+hrb(78),note:'Trot lent ou marche, la montre passe à la suite toute seule'});
 Object.assign(RUNT,{
-  fcint:{n:'Fractionné FC',ty:'run-vma',hr:1,desc:'Fractions pilotées au cœur : tu tiens la zone, la récup dure jusqu’à ce que la FC redescende.',make:L=>{
+  fcint:{n:'Fractionné FC',ty:'run-vma',hr:1,desc:'Fractions pilotées au cœur : tu tiens la zone, la récup dure jusqu’à ce que la FC redescende. Idéal par vent ou chaleur.',make:L=>{
     const v=rnd(['4min','3min','6min']);
     if(v==='4min'){const r=[4,5,6][L-1];return {v:`${r} × 4 min zone 5`,s:[{rep:r,s:[H('4 min zone 5',240,97,102,'Monte en zone dans la 1re minute, puis tiens'),RCH()]}]}}
     if(v==='3min'){const r=[5,6,7][L-1];return {v:`${r} × 3 min zone 5`,s:[{rep:r,s:[H('3 min zone 5',180,99,104,'Dur mais contrôlé'),RCH()]}]}}
@@ -1246,28 +1275,31 @@ Object.assign(RUNT,{
   cotesfc:{n:'Côtes longues FC',ty:'run-cotes',hr:1,desc:'Fractionné en montée : force des cuisses et cardio, peu de choc. Idéal pumping.',make:L=>{
     const r=[6,8,10][L-1],d=[75,90,120][L-1];return {v:`${r} × ${fsec(d)} en côte`,s:[{rep:r,s:[H('Côte '+fsec(d),d,97,103,'Pente 5-8 %, foulée courte, genoux hauts'),RCH('Redescente')]}]}}},
   escalier:{n:'Montée en FC',ty:'run-seuil',hr:1,desc:'Escalier de zones : 3 paliers de plus en plus hauts.',make:L=>{
-    const r=[2,3,3][L-1],m=L===3?[5,4,3]:[4,3,2];return {v:`${r} × ${m.join('-')} min`,s:[{rep:r,s:[H(m[0]+' min zone 3',m[0]*60,90,94,'Soutenu'),H(m[1]+' min zone 4',m[1]*60,95,99,'Seuil'),H(m[2]+' min zone 5',m[2]*60,100,104,'Fort'),RCH()]}]}}}
+    const r=[2,3,3][L-1],m=L===3?[5,4,3]:[4,3,2];return {v:`${r} × ${m.join('-')} min`,s:[{rep:r,s:[H(m[0]+' min zone 3',m[0]*60,90,94,'Soutenu'),H(m[1]+' min zone 4',m[1]*60,95,99,'Seuil'),H(m[2]+' min zone 5',m[2]*60,100,104,'Fort'),RCH()]}]}}},
+  seuilfc:{n:'Seuil FC',ty:'run-seuil',hr:1,desc:'Seuil piloté au cœur, juste sous ta FC seuil : la séance qui fait progresser ton allure seuil, quel que soit le vent.',make:L=>{
+    const r=[3,3,4][L-1],m=[6,8,8][L-1];return {v:`${r} × ${m} min zone 4`,s:[{rep:r,s:[H(m+' min seuil',m*60,94,99,'Juste sous la FC seuil, respiration contrôlée'),RC(90,'1 min 30 trot')]}]}}}
 });
 function toHr(s){s={...s};
   if(s.g&&s.g.t==='pace'&&s.n!=='Accélération'){const mid=(s.g.lo+s.g.hi)/2,dur=s.d.t==='time'?s.d.v:s.d.t==='dist'?s.d.v/spd(mid):999;
     if(s.k==='work'&&dur<100){s.g=null;s.note=(s.note?s.note+'. ':'')+`Trop court pour la FC : à la sensation, ≈ ${hrb(mid>=98?100:97)}+ en fin de fraction`}
-    else{const r=mid<=76?[78,89]:mid<=83?[89,94]:mid<=89?[95,100]:mid<=97?[99,103]:[101,105];s.g={t:'hr',lo:r[0],hi:r[1]}}}
+    else{const r=p2h(mid);s.g={t:'hr',lo:r[0],hi:r[1]}}}
   if(s.k==='rec'&&s.d.t==='time'&&s.d.v>=60){s.d={t:'hrlt',v:78};s.n='Récup jusqu’à FC < '+hrb(78);s.note='Trot lent ou marche'}
   return s}
-const QUAL=['courte','longue','seuil','pyramide','cotes','fartlek','progressif','fcint','cotesfc','escalier'];
+const QUAL=['courte','minmin','deuxmin','longue','seuil','pyramide','cotes','fartlek','progressif','fcint','cotesfc','escalier','seuilfc'];
 const WITHWARM={ef:0,long:0};
+const NOCONV=new Set(['test','paliers']);
 function genRun(key,L){
   if(key==='random')key=rnd(QUAL);
   const T=RUNT[key],m=T.make(L);
   let steps=key in WITHWARM?m.s:[W([15,18,20][L-1]),STRD(),...m.s,CD(10)];
-  const conv=cfg().tgt==='hr'&&!T.hr&&!(key in WITHWARM)&&key!=='test';
+  const conv=cfg().tgt==='hr'&&!T.hr&&!(key in WITHWARM)&&!NOCONV.has(key);
   if(conv)steps=steps.map(s=>s.rep?{rep:s.rep,s:s.s.map(toHr)}:toHr(s));
   return {id:'r'+Date.now(),name:T.n+(m.v?' – '+m.v:'')+(conv?' (FC)':''),ty:T.ty,key,lv:L,desc:T.desc,steps};
 }
-const RUNKEY={'run-ef':()=>'ef','run-vma':()=>rnd(['courte','longue','pyramide','fcint']),'run-seuil':()=>rnd(['seuil','progressif','escalier']),'run-cotes':()=>rnd(['cotes','cotesfc']),'run-long':()=>'long','run-test':()=>'test','run-fartlek':()=>'fartlek'};
+const RUNKEY={'run-ef':()=>'ef','run-vma':()=>rnd(['courte','minmin','deuxmin','longue','pyramide','fcint']),'run-seuil':()=>rnd(['seuil','progressif','escalier','seuilfc']),'run-cotes':()=>rnd(['cotes','cotesfc']),'run-long':()=>'long','run-test':()=>rnd(['test','paliers']),'run-fartlek':()=>'fartlek'};
 function runEst(r){
   let t=0,d=0;
-  const one=s=>{const p=s.g&&s.g.t==='pace'?(s.g.lo+s.g.hi)/2:s.g&&s.g.t==='hr'?(s.g.lo>=99?93:s.g.lo>=95?87:s.g.lo>=89?80:70):s.k==='rec'?58:s.n==='Côte fort'?80:65;const v=spd(p);
+  const one=s=>{const p=s.g&&s.g.t==='spd'?s.g.v/cfg().vma*100:s.g&&s.g.t==='pace'?(s.g.lo+s.g.hi)/2:s.g&&s.g.t==='hr'?(s.g.lo>=99?93:s.g.lo>=95?ltPct():s.g.lo>=89?ltPct()-5:70):s.k==='rec'?58:s.n==='Côte fort'?80:65;const v=spd(p);
     if(s.d.t==='hrlt'){t+=90;d+=90*v}else if(s.d.t==='time'){t+=s.d.v;d+=s.d.v*v}else if(s.d.t==='dist'){d+=s.d.v;t+=s.d.v/v}else{t+=60;d+=60*v}};
   r.steps.forEach(s=>{if(s.rep)for(let i=0;i<s.rep;i++)s.s.forEach(one);else one(s)});
   return {t,d};
@@ -1317,9 +1349,10 @@ function sessionFitSteps(s){
 const SUB={souplesse:19,cardio:26,mixte:26,pumping:26};
 function runFitSteps(r){
   const st=[],INT={warm:2,work:0,rec:4,cool:3,rest:1};
-  const one=s=>{const o={int:INT[s.k]||0,notes:s.note||''};
+  const one=s=>{const a=altTxt(s),o={int:INT[s.k]||0,notes:(a?a+(s.note?' · ':''):'')+(s.note||'')};
     if(s.d.t==='time'){o.dt=0;o.dv=s.d.v*1000}else if(s.d.t==='dist'){o.dt=1;o.dv=s.d.v*100}else if(s.d.t==='hrlt'){o.dt=2;o.dv=hrb(s.d.v)+100}else{o.dt=5;o.dv=INV32}
-    if(s.g&&s.g.t==='pace'){o.tt=0;o.tv=0;o.lo=Math.round(spd(s.g.lo)*1000);o.hi=Math.round(spd(s.g.hi)*1000)}
+    if(s.g&&s.g.t==='spd'){o.tt=0;o.tv=0;o.lo=Math.round((s.g.v-.2)/3.6*1000);o.hi=Math.round((s.g.v+.2)/3.6*1000)}
+    else if(s.g&&s.g.t==='pace'){o.tt=0;o.tv=0;o.lo=Math.round(spd(s.g.lo)*1000);o.hi=Math.round(spd(s.g.hi)*1000)}
     else if(s.g&&s.g.t==='hr'){o.tt=1;o.tv=0;o.lo=hrb(s.g.lo)+100;o.hi=hrb(s.g.hi)+100}
     st.push(FST(s.n,o))};
   r.steps.forEach(s=>{if(s.rep){const f=st.length;s.s.forEach(one);st.push(FREP(f,s.rep))}else one(s)});
@@ -1495,7 +1528,7 @@ function renderList(){
   const s=suggest(),c=cfg(),mine=store.sessions;
   const hist=store.log.slice(-8).reverse(),W2=curWeek(),wd=W2.items.filter(x=>x.done).length;
   const live=act().map(p=>hrLive(p.id)).filter(Boolean);
-  $('v-list').innerHTML=`<div class="wrap"><div class="hd"><h1>Mes séances<span class="ver">v5.2</span></h1><button class="b" data-a="prof">Profils</button></div>
+  $('v-list').innerHTML=`<div class="wrap"><div class="hd"><h1>Mes séances<span class="ver">v6</span></h1><button class="b" data-a="prof">Profils</button></div>
   <p class="lead">Participants : ${whoLine()} · touche un titre pour l’ouvrir ou le fermer.</p>
   <div class="card sug" style="margin-top:14px"><div class="t"><b>Aujourd’hui : ${TYL[s.ty]}</b><span>${s.ty.startsWith('run-')?'course':gen.dur+' min'}</span></div><div class="d">${esc(s.why)}</div>
   <div class="acts"><button class="b go" data-a="prep" data-ty="${s.ty}">Préparer</button><button class="b" data-a="tab" data-t="gen">Sur mesure</button></div></div>
@@ -1640,24 +1673,26 @@ $('v-gen').addEventListener('click',e=>{
 /* ---------- Course ---------- */
 let runK='random',runL=2,runR=null;
 function stepTxt(s){return s.d.t==='hrlt'?'FC < '+hrb(s.d.v):s.d.t==='time'?fsec(s.d.v):s.d.t==='dist'?(s.d.v>=1000?(s.d.v/1000).toLocaleString('fr-FR')+' km':s.d.v+' m'):'jusqu’au Lap'}
-function stepRow(s){return `<div class="s${s.k==='work'?' w':''}"><b>${esc(s.n)}<br><small style="color:var(--mut);font-weight:400">${esc(s.note||'')}</small></b><span>${stepTxt(s)}<br>${tgtTxt(s.g)}</span></div>`}
+function stepRow(s){const a=altTxt(s);return `<div class="s${s.k==='work'?' w':''}"><b>${esc(s.n)}<br><small style="color:var(--mut);font-weight:400">${esc(s.note||'')}</small></b><span>${stepTxt(s)}<br>${tgtTxt(s.g)}${a?`<br><small>${esc(a)}</small>`:''}</span></div>`}
+const RUNCH=[['random','Au hasard'],['fcint','Fractionné FC'],['seuilfc','Seuil FC'],['cotesfc','Côtes longues FC'],['escalier','Montée en FC'],['courte','VMA courte'],['minmin','1 min / 1 min'],['deuxmin','2 min / 1 min'],['longue','VMA longue'],['seuil','Seuil'],['pyramide','Pyramide'],['cotes','Côtes'],['fartlek','Fartlek'],['progressif','Progressif'],['ef','Footing'],['long','Sortie longue'],['test','Test 6 min'],['paliers','Test paliers']];
 function renderRun(){
   const c=cfg();
-  const z=[['Footing / endurance','65–75 %',`${pace(75)}–${pace(65)}`],['FC footing','',`${hrb(78)}–${hrb(89)}`],['Seuil','85–89 %',`${pace(89)}–${pace(85)}`],['VMA longue','92–100 %',`${pace(100)}–${pace(92)}`],['VMA courte','100–108 %',`${pace(108)}–${pace(100)}`],['FC zone 3 (tempo)','',`${hrb(90)}–${hrb(94)}`],['FC zone 4 (seuil)','',`${hrb(95)}–${hrb(100)}`],['FC zone 5 (VMA)','',`${hrb(100)}–${hrb(105)}`]];
+  const z=[['Footing / endurance','65–75 %',`${pace(75)}–${pace(65)}`],['FC footing','',`${hrb(78)}–${hrb(89)}`],['Seuil (Garmin)',Math.round(ltPct())+' %',`${pace(LT(2))}–${pace(LT(-2))}`],['VMA longue','92–100 %',`${pace(100)}–${pace(92)}`],['VMA courte','100–108 %',`${pace(108)}–${pace(100)}`],['FC zone 3 (tempo)','',`${hrb(90)}–${hrb(94)}`],['FC zone 4 (seuil)','',`${hrb(95)}–${hrb(100)}`],['FC zone 5 (VMA)','',`${hrb(100)}–${hrb(105)}`]];
   let res='';
   if(runR){const e=runEst(runR),saved=store.runs.some(x=>x.id===runR.id);
     res=`<h2>${esc(runR.name)}</h2><p class="lead">${esc(runR.desc||'')}</p>
     <div class="kpi"><div><small>Durée ≈</small><b>${fmin(e.t)}</b></div><div><small>Distance ≈</small><b>${(e.d/1000).toFixed(1)} km</b></div><div><small>Étapes montre</small><b>${runFitSteps(runR).length}</b></div></div>
     <div class="rs">${runR.steps.map(s=>s.rep?`<div class="rp"><h4>× ${s.rep}</h4>${s.s.map(stepRow).join('')}</div>`:stepRow(s)).join('')}</div>
+    <p class="note">En orange : l’équivalent dans l’autre mode. Il est aussi écrit dans le texte de chaque étape sur la montre.</p>
     <div class="foot"><button class="b rn wide" data-a="rfit">⌚ Télécharger .fit pour la montre</button>
     <div class="acts"><button class="b" data-a="rsave">${saved?'Enregistrée ✓':'Enregistrer'}</button><button class="b" data-a="rdone">Fait aujourd’hui ✓</button><button class="b" data-a="help">Aide montre</button></div></div>`}
   $('v-run').innerHTML=`<div class="wrap"><div class="hd"><h1>Course</h1><button class="b" data-a="prof">Profils</button></div>
-  <p class="lead">Fractionné et footing calculés sur ta VMA ${c.vma} km/h (VO2max ${c.vo2}) et ta FC seuil ${c.lthr}. Ton seuil Garmin (${c.ltp}/km) tombe dans la zone seuil.</p>
-  <div class="info">Tu viens de faire un test (Garmin ou demi-Cooper) ? Mets le résultat dans <b>Profils › Course</b> : toutes les allures et zones se recalculent.</div>
+  <p class="lead">Fractionné calculé sur ta VMA ${kmh(c.vma)} km/h, seuil sur ton allure seuil Garmin (${esc(c.ltp)}/km), zones FC sur ta FC seuil ${c.lthr}.</p>
+  <div class="info">Tu viens de faire un test (Garmin, paliers ou 6 min) ? Mets le résultat dans <b>Profils › Course</b> : toutes les allures et zones se recalculent.</div>
   <div class="card" style="margin-top:12px"><table class="zt">${z.map(r=>`<tr><td>${r[0]}${r[1]?` <small style="color:var(--mut)">${r[1]} VMA</small>`:''}</td><td>${r[2]}${r[0].startsWith('FC')?' bpm':' /km'}</td></tr>`).join('')}</table></div>
-  <div class="lbl">Cibles sur la montre</div><div class="chips">${chips([['pace','Allure'],['hr','Fréquence cardiaque']],c.tgt,'tg')}</div>
-  ${c.tgt==='hr'?'<p class="note">Fractions de 2 min et plus : zone FC. Fractions courtes : à la sensation. Récupérations : la montre attend que ta FC redescende sous '+hrb(78)+'.</p>':''}
-  <div class="lbl">Séance</div><div class="chips">${chips([['random','Au hasard'],['fcint','Fractionné FC'],['cotesfc','Côtes longues FC'],['escalier','Montée en FC'],['courte','VMA courte'],['longue','VMA longue'],['seuil','Seuil'],['pyramide','Pyramide'],['cotes','Côtes'],['fartlek','Fartlek'],['progressif','Progressif'],['ef','Footing'],['long','Sortie longue'],['test','Test VMA']],runK,'rk')}</div>
+  <div class="lbl">Cibles sur la montre : selon la météo</div><div class="chips">${chips([['pace','🌤 Allure · calme et frais'],['hr','💨 FC · vent ou chaleur']],c.tgt,'tg')}</div>
+  <p class="note">${c.tgt==='hr'?'Vent ou chaleur faussent l’allure, pas le cœur. Fractions de 2 min et plus : zone FC. Fractions courtes (moins de 2 min) : à la sensation, la FC n’a pas le temps de monter. Récupérations : la montre attend que ta FC redescende sous '+hrb(78)+'.':'Par temps calme, l’allure est la cible la plus précise. Vent de face ou chaleur (au-delà de 25-28 °C) : passe en FC, sinon tu cours trop fort pour rien.'}</p>
+  <div class="lbl">Séance</div><div class="chips">${chips(RUNCH,runK,'rk')}</div>
   <div class="lbl">Niveau</div><div class="chips">${chips([[1,'Facile'],[2,'Moyen'],[3,'Difficile']],runL,'rl')}</div>
   <div class="foot"><button class="b rn wide" data-a="rgen">${runR?'Nouveau tirage':'Générer la séance'}</button></div>
   ${res}
@@ -1701,10 +1736,12 @@ function renderProf(){
   <div class="f2"><label class="fld">VO2max<input id="pf-vo2" inputmode="decimal" value="${c.vo2}"></label><label class="fld">VMA (km/h)<input id="pf-vma" inputmode="decimal" value="${c.vma}"></label></div>
   <div class="acts" style="margin-top:8px"><button class="b sm" data-a="vma">VMA = VO2max ÷ 3,5</button></div>
   <div class="f2"><label class="fld">FC au seuil (bpm)<input id="pf-lthr" inputmode="numeric" value="${c.lthr}"></label><label class="fld">Allure seuil Garmin<input id="pf-ltp" value="${esc(c.ltp)}"></label></div>
+  <p class="note">Garmin › Statistiques de performances › Seuil lactique : recopie la FC et l’allure. Les séances « Seuil » suivent cette allure.</p>
   <div class="card" style="margin-top:12px"><div class="t"><b>Après un test</b></div>
-  <p class="note" style="margin-top:4px"><b>Test Garmin</b> : recopie la nouvelle VO2max (et la FC / l’allure au seuil si la montre les donne), puis touche « VMA = VO2max ÷ 3,5 ». Si la montre affiche directement une VMA ou une vitesse max aérobie, mets-la dans la case VMA.<br><b>Test 6 min (demi-Cooper)</b> : entre la distance parcourue.</p>
+  <p class="note" style="margin-top:4px"><b>Test par paliers</b> (1 min, +0,5 km/h, comme le test Garmin) : entre la vitesse du dernier palier tenu <b>en entier</b>. Si tu as fini le test avec de la marge, ajoute 0,5.<br><b>Test 6 min (demi-Cooper)</b> : entre la distance parcourue.<br><b>VO2max Garmin</b> : recopie-la, puis « VMA = VO2max ÷ 3,5 » (estimation moins précise).</p>
+  <div class="f2"><label class="fld">Dernier palier tenu (km/h)<input id="pf-pal" inputmode="decimal" placeholder="ex. 15,5"></label><div style="align-self:end"><button class="b" data-a="pal" style="width:100%;min-height:50px">VMA = ce palier</button></div></div>
   <div class="f2"><label class="fld">Distance en 6 min (m)<input id="pf-cooper" inputmode="numeric" placeholder="ex. 1450"></label><div style="align-self:end"><button class="b" data-a="cooper" style="width:100%;min-height:50px">Calculer ma VMA</button></div></div></div>
-  <p class="note">La VMA pilote toutes les allures. Le mieux : fais le « Test VMA » et remplace la valeur estimée.</p>
+  <p class="note">La VMA pilote les allures de fractionné. Refais un test toutes les 6 à 8 semaines.</p>
   <div class="foot"><button class="b wide" data-a="help">Comment mettre un .fit sur la Garmin</button><button class="b wide" data-hr="help">FC en direct sur la tablette</button></div>`;
   const num=(id,k,a,b)=>{$(id).onchange=e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(isFinite(v)&&v>=a&&v<=b){c[k]=Math.round(v*10)/10;persist()}else{toast('Valeur hors limites');e.target.value=c[k]}}};
   num('pf-vo2','vo2',25,90);num('pf-vma','vma',8,25);num('pf-lthr','lthr',100,220);
@@ -1725,6 +1762,7 @@ $('pf-body').addEventListener('click',e=>{
   else if(d.mat)c.mat[d.mat]=!c.mat[d.mat];
   else if(d.kite)c.kite=!c.kite;
   else if(d.a==='vma'){c.vma=Math.round(c.vo2/3.5*10)/10;toast('VMA estimée : '+c.vma+' km/h')}
+  else if(d.a==='pal'){const v=parseFloat(String($('pf-pal').value).replace(',','.'));if(!(v>=8&&v<=25)){toast('Entre la vitesse en km/h (ex. 15,5)');return}c.vma=Math.round(v*10)/10;toast('VMA : '+kmh(c.vma)+' km/h')}
   else if(d.a==='cooper'){const v=parseFloat(String($('pf-cooper').value).replace(',','.'));if(!(v>=600&&v<=2600)){toast('Entre la distance en mètres (ex. 1450)');return}c.vma=Math.round(v/100*10)/10;toast('VMA : '+c.vma+' km/h')}
   else if(d.a==='help'){$('help').classList.add('on');return}
   else return;
@@ -1735,7 +1773,7 @@ $('hp-close').onclick=()=>$('help').classList.remove('on');
 $('hh-close').onclick=()=>$('hrhelp').classList.remove('on');
 
 /* ---------- Sauvegarde texte ---------- */
-const dataTxt=()=>JSON.stringify({app:'mes-seances',v:5,date:new Date().toISOString(),sessions:store.sessions,runs:store.runs,log:store.log,week:store.week,cfg:store.cfg,people:store.people});
+const dataTxt=()=>JSON.stringify({app:'mes-seances',v:6,date:new Date().toISOString(),sessions:store.sessions,runs:store.runs,log:store.log,week:store.week,cfg:store.cfg,people:store.people});
 function exportData(){
   const d=new Date(),n='mes-seances-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
   download(new Blob([dataTxt()],{type:'application/json'}),n);store.lastExport=Date.now();persist();toast('Sauvegarde téléchargée : '+n);if(curTab==='list')renderList();
@@ -2073,7 +2111,7 @@ function update(){
 function updBlk(){
   const k=segOf(idx),g=SEGS[k];if(!g)return;
   const ph=g.ph,m=/^Tour (\d+)\/(\d+)/.exec(ph);
-  $('p-blk').textContent=m?'Circuit · tour '+m[1]+' / '+m[2]:ph;
+  $('p-blk').textContent=m?'Tour '+m[1]+' / '+m[2]:ph;
   let cur=g.ex.findIndex(i=>i>=idx||(PLAN[i+1]&&PLAN[i+1].sideB&&i+1>=idx));if(cur<0)cur=g.ex.length-1;
   const exN=g.ex.length;
   $('p-blkn').innerHTML=exN?`Exercice ${Math.min(cur+1,exN)} / ${exN}<span class="dots">${g.ex.map((i,j)=>`<i class="${j<cur?'d':j===cur?'c':''}"></i>`).join('')}</span>`:'';
@@ -2098,13 +2136,7 @@ $('p-quit').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){delete b.dataset
   b.dataset.c=1;b.textContent='Sûr ?';setTimeout(()=>{delete b.dataset.c;b.textContent='Quitter'},3000)};
 
 /* ---------- Changer l'exercice pendant la séance ---------- */
-let swOld=null,swWas=false,qTarget=null;
-function renderQuick(){
-  const k=swTarget(),q=$('p-quick');qTarget=k;
-  if(!k){q.innerHTML='';return}
-  const o=swapOptions({ex:k},cur).slice(0,3);
-  q.innerHTML=`<span>⇄ Remplacer <b style="color:var(--ink)">${esc(EX[k].n)}</b> par :</span>`+o.map(Y=>`<button class="chip" data-qk="${Y.k}">${esc(Y.n)}</button>`).join('')+`<button class="chip more" data-qm="1">Plus…</button>`;
-}
+let swOld=null,swWas=false;
 function swTarget(){for(let j=idx;j<PLAN.length;j++)if(isExStep(PLAN[j]))return PLAN[j].ex;return null}
 function renderSwapList(){
   const X=EX[swOld],o=swapOptions({ex:swOld},cur);
@@ -2167,7 +2199,7 @@ function loop(){
     }
   }catch(e){}
 }
-window.__fit={total,EX,LIB,fitWorkout,sessionFitSteps,sessionFit,generate,genRun,PRESETS,FITP,buildPlan,varsFor,store,act,fileName,status,variantFor,get PLAN(){return PLAN},get idx(){return idx},get cur(){return cur}};
+window.__fit={total,EX,LIB,fitWorkout,sessionFitSteps,sessionFit,generate,genRun,runFitSteps,runEst,altTxt,ltPct,PRESETS,FITP,buildPlan,varsFor,store,act,fileName,status,variantFor,get PLAN(){return PLAN},get idx(){return idx},get cur(){return cur}};
 gen.dur=[20,30,40,60].includes(cfg().dur)?cfg().dur:30;
 tab('list');
 requestAnimationFrame(loop);
